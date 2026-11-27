@@ -1,0 +1,701 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090C09">
+<title>MRKreek — Independent Developer</title>
+
+<style>
+:root {
+    --bg: #090C09;
+    --panel: #111811;
+    --panel2: #172019;
+    --green: #39FF70;
+    --text: #E5F0E8;
+    --muted: #8B9B90;
+    --border: #29362D;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(57,255,112,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(57,255,112,.025) 1px, transparent 1px);
+    background-size: 55px 55px;
+}
+
+
+header {
+    position: fixed;
+    top: 12px;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    padding: 0 16px;
+    background: transparent;
+    pointer-events: none;
+}
+
+.navbar {
+    width: fit-content;
+    max-width: 100%;
+    min-height: 58px;
+    padding: 0 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 38px;
+
+    background: rgba(13, 19, 14, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(57, 255, 112, 0.18);
+    border-radius: 9999px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+
+    pointer-events: auto;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--green);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    transition: .2s;
+    white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--green);
+}
+
+.nav-links a.active::after {
+    content: "";
+    display: block;
+    height: 2px;
+    background: var(--green);
+    margin-top: 5px;
+    border-radius: 2px;
+}
+
+.menu-button {
+    display: none;
+    padding: 8px 13px;
+    color: var(--green);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 9999px;
+    cursor: pointer;
+}
+
+
+main {
+    max-width: 1250px;
+    min-height: calc(100vh - 150px);
+    margin: auto;
+    padding: 125px 35px 60px;
+}
+
+.page {
+    display: none;
+    animation: pageIn .3s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes pageIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.eyebrow {
+    color: var(--green);
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: clamp(65px, 11vw, 125px);
+    letter-spacing: -7px;
+    line-height: 1;
+}
+
+h1 span,
+.green {
+    color: var(--green);
+}
+
+.page-title {
+    font-size: clamp(40px, 7vw, 70px);
+    letter-spacing: -3px;
+    margin-bottom: 20px;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.9;
+    max-width: 600px;
+}
+
+.button {
+    display: inline-block;
+    padding: 14px 21px;
+    background: var(--green);
+    color: #090C09;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: .2s;
+}
+
+.button:hover {
+    box-shadow: 0 0 25px rgba(57,255,112,.2);
+    transform: translateY(-2px);
+}
+
+.button-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+}
+
+.button-outline:hover {
+    color: var(--green);
+    border-color: var(--green);
+    box-shadow: none;
+}
+
+.hero {
+    min-height: 65vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--border);
+    padding: 10px 14px;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 35px;
+    width: fit-content;
+}
+
+.status-dot {
+    height: 7px;
+    width: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 10px var(--green);
+}
+
+.hero .description {
+    margin-top: 28px;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+.hero-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 65px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-family: Consolas, monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-top: 38px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 28px;
+    min-height: 205px;
+    transition: .2s;
+}
+
+.card:hover {
+    border-color: var(--green);
+    transform: translateY(-3px);
+}
+
+.card-number {
+    color: var(--green);
+    font: 12px Consolas, monospace;
+}
+
+.card h3 {
+    font-size: 23px;
+    margin: 27px 0 12px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.tag {
+    display: inline-block;
+    color: var(--green);
+    font: 11px Consolas, monospace;
+    border: 1px solid var(--border);
+    padding: 7px 10px;
+    margin-top: 20px;
+}
+
+.info-panel {
+    max-width: 650px;
+    margin-top: 35px;
+    padding: 30px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 17px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.info-row:last-child {
+    border-bottom: none;
+}
+
+.info-row span:first-child {
+    color: var(--muted);
+}
+
+.info-row span:last-child {
+    text-align: right;
+}
+
+.release-empty {
+    margin-top: 35px;
+    padding: 35px;
+    background: var(--panel);
+    border: 1px dashed var(--border);
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.contact-panel {
+    margin-top: 35px;
+    padding: 35px;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    max-width: 750px;
+}
+
+.contact-panel h3 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.contact-panel p {
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    min-height: 72px;
+    padding: 20px 35px;
+}
+
+.footer-inner {
+    max-width: 1180px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.footer-inner strong {
+    color: var(--text);
+}
+
+/* MOBILE */
+
+
+@media(max-width: 750px) {
+    header {
+        top: 10px;
+        padding: 0 12px;
+    }
+
+    .navbar {
+        width: 100%;
+        min-height: 58px;
+        padding: 0 17px;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        padding: 22px;
+        background: rgba(13, 19, 14, 0.96);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    main {
+        padding: 110px 20px 60px;
+    }
+
+    h1 {
+        letter-spacing: -4px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-footer {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<header>
+    <nav class="navbar">
+        <a href="#home" class="logo">MR<span>K</span>REEK.</a>
+
+        <button class="menu-button" id="menuButton"
+                aria-expanded="false">
+            MENU
+        </button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#home" data-page="home">HOME</a>
+            <a href="#projects" data-page="projects">PROJECTS</a>
+            <a href="#about" data-page="about">ABOUT</a>
+            <a href="#releases" data-page="releases">RELEASES</a>
+            <a href="#contact" data-page="contact">CONTACT</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HOME PAGE -->
+    <section class="page" id="home">
+        <div class="hero">
+            <div class="status">
+                <span class="status-dot"></span>
+                INDEPENDENT DEVELOPER
+            </div>
+
+            <p class="eyebrow">// DIGITAL CREATION & EXPERIMENTATION</p>
+
+            <h1>MR<span>K</span>REEK<span>.</span></h1>
+
+            <p class="description">
+                Building software. Exploring ideas.
+                Experimenting with technology.
+                Turning concepts into releases.
+            </p>
+
+            <div class="actions">
+                <a href="#projects" class="button">EXPLORE PROJECTS ↗</a>
+                <a href="#about" class="button button-outline">DISCOVER MRKREEK</a>
+            </div>
+        </div>
+
+        <div class="hero-footer">
+            <span>BUILD. EXPERIMENT. RELEASE.</span>
+            <span>INDEPENDENT / DIGITAL / CREATIVE</span>
+        </div>
+    </section>
+
+    <!-- PROJECTS PAGE -->
+    <section class="page" id="projects">
+        <p class="eyebrow">// 01 — SELECTED WORK</p>
+        <h2 class="page-title">PROJECTS<span class="green">.</span></h2>
+
+        <p class="description">
+            Software, game-related projects, experiments
+            and digital creations.
+        </p>
+
+        <div class="grid">
+            <article class="card">
+                <span class="card-number">01 / SOFTWARE</span>
+                <h3>Software Projects</h3>
+                <p>Applications, tools and digital solutions built to explore ideas and solve problems.</p>
+                <span class="tag">SOFTWARE</span>
+            </article>
+
+            <article class="card">
+                <span class="card-number">02 / GAMING</span>
+                <h3>Game Projects</h3>
+                <p>Game development, modifications, builds and creative experiments.</p>
+                <span class="tag">GAMES</span>
+            </article>
+
+            <article class="card">
+                <span class="card-number">03 / WEB</span>
+                <h3>Web Projects</h3>
+                <p>Websites, interfaces and interactive experiences.</p>
+                <span class="tag">WEB DEVELOPMENT</span>
+            </article>
+
+            <article class="card">
+                <span class="card-number">04 / LAB</span>
+                <h3>Experiments</h3>
+                <p>Prototypes, unusual ideas and technical explorations.</p>
+                <span class="tag">EXPERIMENTAL</span>
+            </article>
+        </div>
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section class="page" id="about">
+        <p class="eyebrow">// 02 — THE IDENTITY</p>
+        <h2 class="page-title">BEHIND THE <span class="green">BUILD.</span></h2>
+
+        <p class="description">
+            MRKreek is an independent developer identity focused
+            on building, experimenting and releasing digital projects.
+
+            <br><br>
+
+            The goal is to explore ideas, create useful things,
+            learn through development and turn experiments
+            into real releases.
+
+            <br><br>
+
+            This is an evolving identity. The work will define it.
+        </p>
+
+        <div class="info-panel">
+            <div class="info-row">
+                <span>IDENTITY</span>
+                <span>MRKreek</span>
+            </div>
+            <div class="info-row">
+                <span>ROLE</span>
+                <span>Independent Developer</span>
+            </div>
+            <div class="info-row">
+                <span>FOCUS</span>
+                <span>Software & Games</span>
+            </div>
+            <div class="info-row">
+                <span>APPROACH</span>
+                <span>Build & Experiment</span>
+            </div>
+            <div class="info-row">
+                <span>STATUS</span>
+                <span class="green">Active Development</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- RELEASES PAGE -->
+    <section class="page" id="releases">
+        <p class="eyebrow">// 03 — PUBLISHED WORK</p>
+        <h2 class="page-title">RELEASES<span class="green">.</span></h2>
+
+        <p class="description">
+            Official project releases, updates and downloadable builds.
+        </p>
+
+        <div class="release-empty">
+            <span class="green">[ RELEASE DATABASE ]</span>
+            <br><br>
+            No releases published yet.
+            <br>
+            Check back when the next project is ready.
+        </div>
+    </section>
+
+    <!-- CONTACT PAGE -->
+    <section class="page" id="contact">
+        <p class="eyebrow">// 04 — CONNECT</p>
+        <h2 class="page-title">CONNECT<span class="green">.</span></h2>
+
+        <p class="description">
+            Follow the work. Explore the projects.
+            Keep an eye on what's being built next.
+        </p>
+
+        <div class="contact-panel">
+            <h3>MRKreek on GitHub</h3>
+            <p>
+                Explore source code, development activity
+                and public projects.
+            </p>
+
+            <a href="https://github.com/MrKreek"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="button">
+                OPEN GITHUB ↗
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <strong>MRKREEK.</strong>
+        <span>BUILD. EXPERIMENT. RELEASE.</span>
+        <span>© <span id="year"></span> MRKreek</span>
+    </div>
+</footer>
+
+<script>
+const pages = document.querySelectorAll(".page");
+const navItems = document.querySelectorAll("[data-page]");
+const navLinks = document.getElementById("navLinks");
+const menuButton = document.getElementById("menuButton");
+
+function showPage() {
+    const requestedPage = location.hash.replace("#", "") || "home";
+    const validPage = document.getElementById(requestedPage)
+        && document.getElementById(requestedPage).classList.contains("page")
+        ? requestedPage
+        : "home";
+
+    pages.forEach(page => {
+        page.classList.toggle("active", page.id === validPage);
+    });
+
+    navItems.forEach(link => {
+        link.classList.toggle(
+            "active",
+            link.dataset.page === validPage
+        );
+    });
+
+    navLinks.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+}
+
+menuButton.addEventListener("click", () => {
+    const opened = navLinks.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(opened));
+});
+
+window.addEventListener("hashchange", showPage);
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+showPage();
+</script>
+
+</body>
+</html>
